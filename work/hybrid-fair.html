@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid Fair, federated learning paper</title>
+<meta name="description" content="Results from Hybrid Fair, a fairness-aware aggregation method for blockchain-federated learning, published in Applied Intelligence (Springer).">
+<meta property="og:title" content="Hybrid Fair, federated learning paper"><meta property="og:description" content="Results from Hybrid Fair, a fairness-aware aggregation method for blockchain-federated learning, published in Applied Intelligence (Springer)."><meta property="og:type" content="website">
+<meta property="og:image" content="https://ripunjaysharma.github.io/RPortfolio/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eceeef">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on')}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*work/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true" data-shape="1"></canvas>
+<header class="top"><a class="me" href="../index.html">Ripunjay Sharma</a><a href="../index.html#work">Work</a><a class="hide" href="../index.html#background">Background</a><a class="hide" href="../index.html#contact">Contact</a><button type="button" class="motion ask"><span>Turn on motion</span></button><a class="btn dl" href="../Ripunjay_Sharma_Resume.pdf" download aria-label="Download resume, PDF"><span class="lg">Download resume</span><span class="sm">Resume</span></a></header>
+<main id="main">
+<section class="case-top"><div class="wrap"><div class="in"><p class="kind">Published paper, October 2026</p><h1 data-split>Fair learning across private data</h1><p class="intro" data-rise="0.12">In federated learning, each organisation trains on its own data and shares only model updates. The question is how much to trust each update. Hybrid Fair answers it in five steps, then records proof of every round on a blockchain.</p><dl class="meta" data-rise="0.2"><div><dt>Journal</dt><dd><a href="https://link.springer.com/article/10.1007/s10489-026-07561-y">Applied Intelligence 56, 521 (Springer)</a></dd></div><div><dt>My role</dt><dd>First author, with Shabd Sahay, Yatendra Sahu, Gagan Vishwakarma and Arpita Bhargava</dd></div><div><dt>Tested on</dt><dd>Two fraud datasets, four model types, seven other methods, ten seeds</dd></div></dl></div></div></section><div class="solid">
+<div class="band light" style="padding-block:0"><div class="wrap">
+<section class="sec full"><div><h2 data-split>It had the highest F1 in 6 of 8 tests</h2><p>Fraud is rare, so accuracy says little. F1 rewards a model that catches fraud without flooding people with false alarms. The gain was largest for XGBoost on PaySim, and Hybrid Fair lost on PaySim logistic regression.</p></div><div data-chart="hf"></div>
+<p class="note">On card fraud, the neural network and XGBoost gains are statistically significant against all seven methods (Wilcoxon, p &lt; 0.05). On PaySim, the large gains over FedAvg vary a lot between seeds and are not individually significant.</p></section>
+<section class="sec"><div><h2 data-split>A bad update almost disappears</h2><p>In round 5 one client sent a poisoned update, scaled up ten times. In round 12 another went silent and sent zeros. The chart shows how much say that client still had in the shared model.</p></div><figure><div class="hw" style="margin:0"><h3>Round 5, poisoned update</h3><div class="bar"><span>Plain averaging</span><div class="t"><i class="q" style="--w:81.69999999999999%"></i></div><b>16.3% <small>of the vote</small></b></div><div class="bar"><span>Hybrid Fair</span><div class="t"><i style="--w:0.4265%"></i></div><b>0.09% <small>of the vote</small></b></div><h3 style="margin-top:18px">Round 12, silent client</h3><div class="bar"><span>Plain averaging</span><div class="t"><i class="q" style="--w:73.65%"></i></div><b>14.7% <small>of the vote</small></b></div><div class="bar"><span>Hybrid Fair</span><div class="t"><i style="--w:3.5900000000000003%"></i></div><b>0.72% <small>of the vote</small></b></div></div><figcaption>Mean of three seeds, card fraud with logistic regression, ten clients. Bars run from 0 to 20%. An equal vote would be 10%.</figcaption></figure></section>
+<section class="sec"><div><h2 data-split>Five steps from update to weight</h2><p>The whole calculation takes 4.6 ms per round, against 0.4 ms for plain averaging.</p></div><ol class="steps"><li><b>Screen</b><p>A Z-score flags updates of unusual size. Mahalanobis distance then measures how far each one sits from the trusted group.</p></li><li><b>Score</b><p>Early rounds reward accuracy. Later rounds shift towards F1.</p></li><li><b>Balance</b><p>A fairness multiplier can lower the weight of clients whose accuracy and F1 disagree.</p></li><li><b>Dampen size</b><p>Data size counts on a log scale, so the largest client cannot dominate.</p></li><li><b>Combine</b><p>Weights are capped and normalised, then the updates are merged.</p></li></ol></section>
+<section class="sec"><div><h2 data-split>Proof on a public blockchain</h2><p>Each round stores one 32-byte fingerprint of the model instead of the model itself. In the paper’s cost model that uses 97.33% less gas than storing every parameter.</p><p>To check it outside a simulator, all 15 rounds were anchored on the Sepolia test network. Click any bar to see the real transaction.</p></div><figure><h3 style="margin-bottom:18px">Gas used per round</h3><div class="cols" data-chart="tx" data-i="1"></div><h3 style="margin:40px 0 18px">Seconds to confirm</h3><div class="cols" data-chart="tx" data-i="2" style="height:150px"></div><figcaption>Mean 44,584 gas and 102 seconds per round. The slowest confirmation took 286.5 seconds, a delay that a local simulator hides.</figcaption></figure></section>
+</div></div><a class="next band on-ink" href="ecg.html"><div class="wrap"><p class="kind">Next project</p><h2>A heartbeat model with 59% removed</h2></div></a></div>
+</main>
+<footer class="foot"><span class="w">Ripunjay Sharma, Bhopal, India</span><button type="button" class="motion" aria-pressed="true"><span>Motion on</span></button><a href="mailto:ripunjaysharma789@gmail.com">Email</a><a href="https://www.linkedin.com/in/ripunjay-sharma-5a7b45222/">LinkedIn</a><a href="https://github.com/ripunjaysharma">GitHub</a><a href="../Ripunjay_Sharma_Resume.pdf">Resume</a></footer>
+<script defer src="../assets/app.js"></script>
+</body>
+</html>

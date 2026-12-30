@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny ECG transformer compression study</title>
+<meta name="description" content="How much of a 6,643-parameter ECG transformer can be removed before accuracy suffers: six mechanisms, 15 seeds, Cortex-M4 memory counts.">
+<meta property="og:title" content="Tiny ECG transformer compression study"><meta property="og:description" content="How much of a 6,643-parameter ECG transformer can be removed before accuracy suffers: six mechanisms, 15 seeds, Cortex-M4 memory counts."><meta property="og:type" content="website">
+<meta property="og:image" content="https://ripunjaysharma.github.io/RPortfolio/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eceeef">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on')}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*work/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true" data-shape="2"></canvas>
+<header class="top"><a class="me" href="../index.html">Ripunjay Sharma</a><a href="../index.html#work">Work</a><a class="hide" href="../index.html#background">Background</a><a class="hide" href="../index.html#contact">Contact</a><button type="button" class="motion ask"><span>Turn on motion</span></button><a class="btn dl" href="../Ripunjay_Sharma_Resume.pdf" download aria-label="Download resume, PDF"><span class="lg">Download resume</span><span class="sm">Resume</span></a></header>
+<main id="main">
+<section class="case-top"><div class="wrap"><div class="in"><p class="kind">M.Tech research, September to December 2026</p><h1 data-split>A heartbeat model with 59% removed</h1><p class="intro" data-rise="0.12">A wearable that checks every heartbeat has almost no memory to spare. Busia and colleagues published a transformer for this job with just 6,643 parameters. I used compression as a measuring tool to find out whether any of it is slack.</p><dl class="meta" data-rise="0.2"><div><dt>Data</dt><dd>MIT-BIH and INCART arrhythmia databases</dd></div><div><dt>Method</dt><dd>Six ways to remove capacity, 15 paired seeds, Wilcoxon tests</dd></div><div><dt>Hardware</dt><dd>Compiled for an emulated Cortex-M4 (QEMU)</dd></div></dl></div></div></section><div class="solid">
+<div class="band" style="padding-block:0"><div class="wrap">
+<section class="sec full"><div><h2 data-split>Cut 59% of the model, lose a quarter of a point</h2><p>Each dot is one parameter. Choose a part to remove and watch what happens to accuracy, storage, memory and arithmetic. They do not shrink together.</p></div><div data-chart="cut" data-hw></div><p class="note" style="margin:0">Flash, memory and arithmetic are measured from compiled code running on an emulated Cortex-M4, not on a physical board.</p></section>
+<section class="sec"><div><h2 data-split>A slope, not a cliff</h2><p>Accuracy falls gently as parameters go. Sharing the query and key weights is the only change with no detectable loss. The other ten each cost a small amount that is statistically significant.</p></div><figure><div class="scat" data-chart="scatter"></div><figcaption>Mean accuracy over 15 seeds on MIT-BIH. The vertical axis starts at 97.6% to make small differences visible. Hover or tap a point for its name.</figcaption></figure></section>
+<section class="sec"><div><h2 data-split>New patients are the real test</h2><p>My rebuild reaches 98.67%, within 0.38 points of the published model. But that test mixes beats from the same person into training and testing.</p><p>With whole patients held out, accuracy drops to 93.22% and swings widely between runs. That is the number a real device would face, so I report it.</p></div><figure><div class="scale" id="scale"><div style="left:12.25%"><p><b>89.47%</b>Always answering “normal”</p></div><div class="u" style="left:43.5%;--c:var(--coral)"><p><b>93.22%</b>Patients the model has never seen</p></div><div style="left:88.9%;--c:var(--blue)"><p><b>98.67%</b>My rebuild</p></div><div class="u" style="left:92.1%"><p><b>99.05%</b>Published</p></div></div><figcaption>Scale runs from 88% to 100%. The standard deviation is 0.11 points for the rebuild and 9.12 points for unseen patients.</figcaption></figure></section>
+<section class="sec"><div><h2 data-split>What I take from it</h2></div><ol class="steps"><li><b>There is slack</b><p>Up to 71% of the parameters can go for less than a point of overall accuracy, even at this size.</p></li><li><b>Parameter count misleads</b><p>Attention holds 16% of the parameters but about half of the arithmetic. Replacing it cuts working memory by 58%.</p></li><li><b>Rare beats pay first</b><p>The deepest cut loses most on rare beat types, which overall accuracy hides.</p></li><li><b>This is not a medical device</b><p>These are research results on public recordings, not evidence of clinical performance.</p></li></ol></section>
+</div></div><a class="next band on-ink" href="defect-detection.html"><div class="wrap"><p class="kind">Next project</p><h2>Inspection that shows its evidence</h2></div></a></div>
+</main>
+<footer class="foot"><span class="w">Ripunjay Sharma, Bhopal, India</span><button type="button" class="motion" aria-pressed="true"><span>Motion on</span></button><a href="mailto:ripunjaysharma789@gmail.com">Email</a><a href="https://www.linkedin.com/in/ripunjay-sharma-5a7b45222/">LinkedIn</a><a href="https://github.com/ripunjaysharma">GitHub</a><a href="../Ripunjay_Sharma_Resume.pdf">Resume</a></footer>
+<script defer src="../assets/app.js"></script>
+</body>
+</html>
