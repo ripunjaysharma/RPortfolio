@@ -1,6 +1,6 @@
 // Predator and prey simulation, churn dots, project rail
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const still=document.documentElement.dataset.motion=='off';
+const still=document.documentElement.dataset.motion!='on';
 
 const fit=(c,draw)=>{const go=()=>{const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);draw(x,w,h)};new ResizeObserver(go).observe(c);return go};
 const onView=(el,f)=>new IntersectionObserver(e=>f(e[0].isIntersecting)).observe(el);

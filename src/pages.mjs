@@ -10,7 +10,7 @@ const page=(f,t,desc,body,root,shape='')=>fs.writeFileSync(`${out}/${f}`,`<!doct
 <meta property="og:title" content="${t}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://ripunjaysharma.github.io/RPortfolio/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eceeef">
-<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on')}for(const n of ['pagereveal','pageswap'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p?.catch(()=>{})})</script>
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':'on')}for(const n of ['pagereveal','pageswap'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p?.catch(()=>{})})</script>
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/style.css">
@@ -19,7 +19,7 @@ const page=(f,t,desc,body,root,shape='')=>fs.writeFileSync(`${out}/${f}`,`<!doct
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="scene" aria-hidden="true"${shape!==''?` data-shape="${shape}"`:''}></canvas>
-<header class="top"><a class="me" href="${root}index.html">Ripunjay Sharma</a><a href="${root}index.html#work">Work</a><a class="hide" href="${root}index.html#background">Background</a><a class="hide" href="${root}index.html#contact">Contact</a><button type="button" class="motion ask"><span>Turn on motion</span></button><a class="btn dl" href="${root}Ripunjay_Sharma_Resume.pdf" download aria-label="Download resume, PDF"><span class="lg">Download resume</span><span class="sm">Resume</span></a></header>
+<header class="top"><a class="me" href="${root}index.html">Ripunjay Sharma</a><a href="${root}index.html#work">Work</a><a class="hide" href="${root}index.html#background">Background</a><a class="hide" href="${root}index.html#contact">Contact</a><button type="button" class="motion ask"><span>Full motion</span></button><a class="btn dl" href="${root}Ripunjay_Sharma_Resume.pdf" download aria-label="Download resume, PDF"><span class="lg">Download resume</span><span class="sm">Resume</span></a></header>
 <main id="main">
 ${body}
 </main>

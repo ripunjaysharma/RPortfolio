@@ -6,14 +6,14 @@ import {createScene} from './scene.js';
 import './charts.js';
 import './more.js';
 gsap.registerPlugin(ScrollTrigger,SplitText);
-const root=document.documentElement,motion=root.dataset.motion!='off',$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,mode=root.dataset.motion,motion=mode=='on',alive=mode!='off',$$=s=>[...document.querySelectorAll(s)];
 
 /* 3D scene, driven by scroll position */
 const cv=document.querySelector('#scene');
 if(cv)try{
   const only=cv.dataset.shape,bar=document.querySelector('.top'),cards=$$('.pin .card'),pin=document.querySelector('.case-top .in');
   const room=()=>{const a=bar.offsetHeight,b=pin?pin.getBoundingClientRect().top+scrollY:innerHeight-22-Math.max(...cards.map(c=>c.offsetHeight));return[a,b-8]};
-  const scene=createScene(cv,{only:only?+only:undefined,motion,room});window.__scene=scene;
+  const scene=createScene(cv,{only:only?+only:undefined,motion:alive,room});window.__scene=scene;
   const steps=$$('[data-step]'),end=document.querySelector('.solid');let tops=[],stop=0;
   const measure=()=>{tops=steps.map(s=>s.getBoundingClientRect().top+scrollY);stop=end?end.getBoundingClientRect().top+scrollY:1e9};
   const at=()=>{const y=scrollY,h=innerHeight;if(!only){let s=0;tops.forEach((t,i)=>{const p=(y-(t-h*.92))/(h*.86);if(p>0)s=i+Math.min(1,p)});scene.to(s)}cv.style.transform=`translateY(${only?-y:Math.min(0,stop-y-h)}px)`;scene.active(y<stop+40)};
@@ -34,5 +34,5 @@ if(motion){
       gsap.fromTo(o,{v:0},{v:to,duration:1.6,ease:'expo.out',onUpdate:()=>f(o.v),scrollTrigger:{trigger:el,start:'top 94%',once:true}})}
   });
 }
-/* motion switch */
-for(const b of $$('.motion')){b.setAttribute('aria-pressed',motion);if(!b.matches('.ask'))b.querySelector('span').textContent=motion?'Motion on':'Motion off';b.addEventListener('click',()=>{try{localStorage.motion=motion?'off':'on'}catch{}location.reload()})}
+/* motion switch: 'calm' keeps the background moving but leaves the page itself still */
+for(const b of $$('.motion')){const on=b.matches('.ask')?motion:alive;b.setAttribute('aria-pressed',on);if(!b.matches('.ask'))b.querySelector('span').textContent=on?'Motion on':'Motion off';b.addEventListener('click',()=>{try{localStorage.motion=on?'off':'on'}catch{}location.reload()})}

@@ -123,7 +123,7 @@ export function createScene(canvas,{only,motion,room}){
   U.uOff.value={x:0,y:0,z:0,w:1,isVector4:true,toArray(a=[],o=0){a[o]=this.x;a[o+1]=this.y;a[o+2]=this.z;a[o+3]=this.w;return a}};
   const mat=new ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag,alphaToCoverage:true,blending:CustomBlending,blendSrc:OneFactor,blendDst:ZeroFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor});
   const pts=new Points(geo,mat);pts.frustumCulled=false;const world=new Scene();world.add(pts);
-  let W=0,H=0,cap=2,target=only??0,cur=target,last=0,slow=0,run=true,raf=0,t0,px=0,py=0,ptx=0,pty=0,on=0,onT=0,tx=0,ty=0,vx=0,vy=0,held=null;
+  let W=0,H=0,cap=2,target=only??0,cur=target,last=0,slow=0,run=true,ready=false,raf=0,t0,px=0,py=0,ptx=0,pty=0,on=0,onT=0,tx=0,ty=0,vx=0,vy=0,held=null;
   const M=new Matrix4(),E=new Euler();
   // resting angle of each shape, so each one faces the reader well
   const rest=[[0,0],[-.42,.3],[.06,-.3],[-.52,.42],[-.28,.5]];
@@ -138,17 +138,19 @@ export function createScene(canvas,{only,motion,room}){
     addEventListener('pointerdown',e=>{if(e.button||cur<.5||e.pointerType=='touch'||e.target.closest('a,button,input,.card,.in,.solid,.top,.foot,.rail'))return;held=[e.clientX,e.clientY];document.documentElement.classList.add('grab');e.preventDefault()});
     addEventListener('pointermove',e=>{if(!held)return;vy=(e.clientX-held[0])*.007;vx=(e.clientY-held[1])*.007;ty+=vy;tx=Math.max(-1.2,Math.min(1.2,tx+vx));held=[e.clientX,e.clientY]});
     const up=()=>{held=null;document.documentElement.classList.remove('grab')};addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up)}
-  const draw=now=>{const dt=Math.min(5,(now-last)/16.7||1);last=now;const k=r=>1-(1-r)**dt;
+  const draw=now=>{if(!ready)return;const dt=Math.min(5,(now-last)/16.7||1);last=now;const k=r=>1-(1-r)**dt;
     if(motion){U.uT.value+=dt/60;t0??=now;U.uIn.value=Math.min(1,(now-t0)/1750);cur+=(target-cur)*k(.085);if(Math.abs(target-cur)<.004)cur=target;px+=(ptx-px)*k(.06);py+=(pty-py)*k(.06);on+=((held?0:onT)-on)*k(.06)}else cur=Math.round(target);
     if(!held){ty+=vy*dt;tx+=vx*dt;const f=.94**dt;vx*=f;vy*=f;tx+=-tx*k(.012);const r=Math.round(ty/TAU)*TAU;ty+=(r-ty)*k(.012)}
     U.uS.value=cur;const i=Math.min(3,Math.floor(cur)),f=cur-i,a=rest[i],b=rest[i+1],t=U.uT.value;
     E.set(a[0]+(b[0]-a[0])*f-py*.16+Math.sin(t*.32)*.05+tx,a[1]+(b[1]-a[1])*f+px*.26+Math.sin(t*.25)*.16+ty,0);
     U.uR.value.setFromMatrix4(M.makeRotationFromEuler(E));U.uPtr.value.set(px,py);U.uPtrOn.value=on;
     cam.position.x=px*.28;cam.position.y=.35+py*.12;cam.lookAt(0,0,0);gl.render(world,cam)};
-  const loop=n=>{raf=0;if(!run)return;const gap=n-last;slow=gap>24&&gap<160?slow+1:Math.max(0,slow-2);if(slow>45&&cap>1){cap=cap>1.5?1.5:1;slow=0;size()}draw(n);raf=requestAnimationFrame(loop)};
+  const loop=n=>{raf=0;if(!run)return;const gap=n-last;slow=gap>24&&gap<1500?slow+Math.min(12,gap/24):Math.max(0,slow-2);if(slow>45&&cap>.5){const d=gl.getPixelRatio();cap=d>1.5?1.5:d>1?1:d>.75?.75:.5;slow=0;size()}draw(n);raf=requestAnimationFrame(loop)};
   if(motion)addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;ptx=e.clientX/W*2-1;pty=1-e.clientY/H*2;onT=1},{passive:true}),document.documentElement.addEventListener('pointerleave',()=>onT=0);
   new ResizeObserver(size).observe(canvas);size();
-  const api={size,to(s){target=s;if(!motion)draw(0)},active(v){if(v==run&&raf)return;run=v;if(run&&motion&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}},
+  const api={size,to(s){target=s;if(!motion)draw(0)},active(v){if(v==run&&raf)return;run=v;if(run&&motion&&ready&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}},
     cost(n=30){const c=gl.getContext(),b=new Uint8Array(4),go=k=>{const t=performance.now();for(let i=0;i<k;i++)gl.render(world,cam);c.readPixels(0,0,1,1,c.RGBA,c.UNSIGNED_BYTE,b);return(performance.now()-t)/k};go(3);return go(n)},info:()=>({N,W,H,dpr:gl.getPixelRatio(),cur})};
-  api.active(true);return api;
+  // compile without blocking the page, then start
+  gl.debug.checkShaderErrors=false;const start=()=>{if(ready)return;ready=true;last=performance.now();draw(last);api.active(run)};
+  gl.compileAsync(world,cam).then(start,start);canvas.addEventListener('webglcontextrestored',()=>draw(performance.now()));return api;
 }

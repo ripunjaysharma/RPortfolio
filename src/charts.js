@@ -1,6 +1,6 @@
 import {HF,TX} from './data.js';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const still=document.documentElement.dataset.motion=='off';
+const still=document.documentElement.dataset.motion!='on';
 
 /* tooltip: any element with data-tip */
 const tip=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip'}));tip.setAttribute('role','status');
